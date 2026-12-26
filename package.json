@@ -1,0 +1,25 @@
+{
+  "name": "rojo-system-mapper",
+  "displayName": "Rojo System Mapper",
+  "description": "Maps system folders to default.project.json and keeps requires valid",
+  "version": "0.2.0",
+  "publisher": "verleihernix",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:default.project.json", "workspaceContains:src/Systems"],
+  "contributes": {
+    "commands": [
+      { "command": "rojoMapper.sync", "title": "Rojo Mapper: Sync Project" },
+      { "command": "rojoMapper.newSystem", "title": "Rojo Mapper: New System" },
+      { "command": "rojoMapper.fixRequires", "title": "Rojo Mapper: Fix All Requires" }
+    ],
+    "configuration": {
+      "title": "Rojo Mapper",
+      "properties": {
+        "rojoMapper.autoSync": { "type": "boolean", "default": true, "description": "Keep default.project.json and init files up to date automatically" },
+        "rojoMapper.fixRequiresOnSave": { "type": "boolean", "default": true, "description": "Fix invalid string requires on save" }
+      }
+    }
+  }
+}
